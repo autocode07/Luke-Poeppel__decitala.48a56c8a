@@ -1,0 +1,313 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" >
+<head>
+  <meta charset="utf-8" />
+  
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  
+  <title>Decitala Documentation &mdash; decitala 0.14.1 documentation</title>
+  
+
+  
+  <link rel="stylesheet" href="_static/css/theme.css" type="text/css" />
+  <link rel="stylesheet" href="_static/pygments.css" type="text/css" />
+
+  
+  
+
+  
+  
+
+  
+
+  
+  <!--[if lt IE 9]>
+    <script src="_static/js/html5shiv.min.js"></script>
+  <![endif]-->
+  
+    
+      <script type="text/javascript" id="documentation_options" data-url_root="./" src="_static/documentation_options.js"></script>
+        <script src="_static/jquery.js"></script>
+        <script src="_static/underscore.js"></script>
+        <script src="_static/doctools.js"></script>
+    
+    <script type="text/javascript" src="_static/js/theme.js"></script>
+
+    
+    <link rel="index" title="Index" href="genindex.html" />
+    <link rel="search" title="Search" href="search.html" />
+    <link rel="next" title="database" href="mods/database.html" /> 
+</head>
+
+<body class="wy-body-for-nav">
+
+   
+  <div class="wy-grid-for-nav">
+    
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+          
+
+          
+            <a href="#" class="icon icon-home"> decitala
+          
+
+          
+          </a>
+
+          
+            
+            
+              <div class="version">
+                0.14.1
+              </div>
+            
+          
+
+          
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+
+          
+        </div>
+
+        
+        <div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="main navigation">
+          
+            
+            
+              
+            
+            
+              <p class="caption"><span class="caption-text">Modules</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="mods/database.html">database</a></li>
+<li class="toctree-l1"><a class="reference internal" href="mods/fragment.html">fragment</a></li>
+<li class="toctree-l1"><a class="reference internal" href="mods/hash_table.html">hash_table</a></li>
+<li class="toctree-l1"><a class="reference internal" href="mods/hm.html">hm</a></li>
+<li class="toctree-l1"><a class="reference internal" href="mods/path_finding.html">path_finding</a></li>
+<li class="toctree-l1"><a class="reference internal" href="mods/search.html">search</a></li>
+<li class="toctree-l1"><a class="reference internal" href="mods/sp.html">sp</a></li>
+<li class="toctree-l1"><a class="reference internal" href="mods/trees.html">trees</a></li>
+<li class="toctree-l1"><a class="reference internal" href="mods/utils.html">utils</a></li>
+<li class="toctree-l1"><a class="reference internal" href="mods/vis.html">vis</a></li>
+</ul>
+<p class="caption"><span class="caption-text">Rhythmic Corpora</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="datasets/decitalas.html">Desītālas</a></li>
+<li class="toctree-l1"><a class="reference internal" href="datasets/greek_metrics.html">Greek Metrics</a></li>
+</ul>
+<p class="caption"><span class="caption-text">Basic Usage</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="basic_usage.html">Basic Usage</a></li>
+</ul>
+
+            
+          
+        </div>
+        
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap">
+
+      
+      <nav class="wy-nav-top" aria-label="top navigation">
+        
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="#">decitala</a>
+        
+      </nav>
+
+
+      <div class="wy-nav-content">
+        
+        <div class="rst-content">
+        
+          
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<div role="navigation" aria-label="breadcrumbs navigation">
+
+  <ul class="wy-breadcrumbs">
+    
+      <li><a href="#" class="icon icon-home"></a> &raquo;</li>
+        
+      <li>Decitala Documentation</li>
+    
+    
+      <li class="wy-breadcrumbs-aside">
+        
+          
+            <a href="_sources/index.rst.txt" rel="nofollow"> View page source</a>
+          
+        
+      </li>
+    
+  </ul>
+
+  
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+            
+  <div class="section" id="decitala-documentation">
+<h1>Decitala Documentation<a class="headerlink" href="#decitala-documentation" title="Permalink to this headline">¶</a></h1>
+<p>The <code class="docutils literal notranslate"><span class="pre">decitala</span></code> package aims to make rhythmic search and analysis of encoded musical corpora easier. This toolkit can
+be used to both detect rhythmic fragments in a work and suggest possible alignments. <code class="docutils literal notranslate"><span class="pre">decitala</span></code> is being developed
+to make the analysis of Olivier Messiaen’s music easier, particularly with respect to his use of ethnological
+rhythmic fragments. If you find the tools/corpora to be useful or discover a bug, feel free to
+file an issue <a class="reference external" href="https://github.com/Luke-Poeppel/decitala/issues">here</a> or drop me a note (<a class="reference external" href="mailto:luke&#46;poeppel&#37;&#52;&#48;gmail&#46;com">luke<span>&#46;</span>poeppel<span>&#64;</span>gmail<span>&#46;</span>com</a>).
+I’d love to hear about how you used them and/or take suggestions.</p>
+<p>Source Code: <a class="reference external" href="https://github.com/Luke-Poeppel/decitala">https://github.com/Luke-Poeppel/decitala</a>.</p>
+<p>Written by: Luke Poeppel (lukepoeppel.com)</p>
+</div>
+<div class="section" id="installation">
+<h1>Installation<a class="headerlink" href="#installation" title="Permalink to this headline">¶</a></h1>
+<p>Run the following:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span>$ cd # Navigate to home directory
+$ git clone https://github.com/Luke-Poeppel/decitala.git
+$ cd decitala
+$ pip3 install -e .
+$ pre-commit install # Only needed if you&#39;d like to contribute code.
+$ decitala --version # Check for proper installation.
+</pre></div>
+</div>
+</div>
+<div class="section" id="tutorial">
+<h1>Tutorial<a class="headerlink" href="#tutorial" title="Permalink to this headline">¶</a></h1>
+<p>See <a class="reference external" href="https://luke-poeppel.github.io/decitala/basic_usage.html">here</a></p>
+<div class="toctree-wrapper compound">
+</div>
+<div class="toctree-wrapper compound">
+<p class="caption"><span class="caption-text">Modules</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="mods/database.html">database</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="mods/database.html#module-decitala.database.db">db</a></li>
+<li class="toctree-l2"><a class="reference internal" href="mods/database.html#module-decitala.database.corpora_models">corpora_models</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="mods/fragment.html">fragment</a></li>
+<li class="toctree-l1"><a class="reference internal" href="mods/hash_table.html">hash_table</a></li>
+<li class="toctree-l1"><a class="reference internal" href="mods/hm.html">hm</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="mods/hm.html#contour">contour</a></li>
+<li class="toctree-l2"><a class="reference internal" href="mods/hm.html#hm-utils">hm_utils</a></li>
+<li class="toctree-l2"><a class="reference internal" href="mods/hm.html#molt">molt</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="mods/path_finding.html">path_finding</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="mods/path_finding.html#module-decitala.path_finding.path_finding_utils">path_finding_utils</a></li>
+<li class="toctree-l2"><a class="reference internal" href="mods/path_finding.html#module-decitala.path_finding.dijkstra">dijkstra</a></li>
+<li class="toctree-l2"><a class="reference internal" href="mods/path_finding.html#module-decitala.path_finding.floyd_warshall">floyd_warshall</a></li>
+<li class="toctree-l2"><a class="reference internal" href="mods/path_finding.html#module-decitala.path_finding.pofp">pofp</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="mods/search.html">search</a></li>
+<li class="toctree-l1"><a class="reference internal" href="mods/sp.html">sp</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="mods/sp.html#module-decitala.sp.sp_utils">sp_utils</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="mods/trees.html">trees</a></li>
+<li class="toctree-l1"><a class="reference internal" href="mods/utils.html">utils</a></li>
+<li class="toctree-l1"><a class="reference internal" href="mods/vis.html">vis</a></li>
+</ul>
+</div>
+<div class="toctree-wrapper compound">
+<p class="caption"><span class="caption-text">Rhythmic Corpora</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="datasets/decitalas.html">Desītālas</a></li>
+<li class="toctree-l1"><a class="reference internal" href="datasets/greek_metrics.html">Greek Metrics</a></li>
+</ul>
+</div>
+<div class="toctree-wrapper compound">
+<p class="caption"><span class="caption-text">Basic Usage</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="basic_usage.html">Basic Usage</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="basic_usage.html#rhythm-tools">Rhythm Tools</a></li>
+<li class="toctree-l2"><a class="reference internal" href="basic_usage.html#harmony-melody-hm-tools">Harmony-Melody (hm) Tools</a></li>
+</ul>
+</li>
+</ul>
+</div>
+</div>
+<div class="section" id="indices-and-tables">
+<h1>Indices and tables<a class="headerlink" href="#indices-and-tables" title="Permalink to this headline">¶</a></h1>
+<ul class="simple">
+<li><p><a class="reference internal" href="genindex.html"><span class="std std-ref">Index</span></a></p></li>
+<li><p><a class="reference internal" href="py-modindex.html"><span class="std std-ref">Module Index</span></a></p></li>
+<li><p><a class="reference internal" href="search.html"><span class="std std-ref">Search Page</span></a></p></li>
+</ul>
+</div>
+
+
+           </div>
+           
+          </div>
+          <footer>
+    <div class="rst-footer-buttons" role="navigation" aria-label="footer navigation">
+        <a href="mods/database.html" class="btn btn-neutral float-right" title="database" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>
+        &#169; Copyright 2020-2021, Luke Poeppel.
+
+    </p>
+  </div>
+    
+    
+    
+    Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    
+    provided by <a href="https://readthedocs.org">Read the Docs</a>. 
+
+</footer>
+        </div>
+      </div>
+
+    </section>
+
+  </div>
+  
+
+  <script type="text/javascript">
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script>
+
+  
+  
+    
+   
+
+</body>
+</html>
