@@ -236,8 +236,7 @@ def frame_slur_start_end_count(frame):
 	last_obj_spanners = last_obj.getSpannerSites()
 	for this_spanner in last_obj_spanners:
 		if type(this_spanner).__name__ == "Slur":
-			if this_spanner.isLast(last_obj):
-				ends_with_slur = True
+			pass
 
 	return int(starts_with_slur) + int(ends_with_slur)
 
