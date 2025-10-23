@@ -246,27 +246,6 @@ def frame_lookup(frame, ql_array, curr_fragment_id, table, windows):
 	if any(x.isRest for x in objects):
 		return None
 
-	try:
-		searched = table.data[tuple(ql_array)]
-		if searched is not None:
-			offset_1 = frame[0][0]
-			offset_2 = frame[-1][0]
-			return Extraction(
-				fragment=searched["fragment"],
-				onset_range=(offset_1.offset, offset_2.offset + offset_2.quarterLength),
-				retrograde=searched["retrograde"],
-				factor=searched["factor"],
-				difference=searched["difference"],
-				mod_hierarchy_val=searched["mod_hierarchy_val"],
-				pitch_content=frame_to_midi(frame),
-				is_spanned_by_slur=frame_is_spanned_by_slur(frame),
-				slur_count=frame_slur_count(frame),
-				slur_start_end_count=frame_slur_start_end_count(frame),
-				id_=curr_fragment_id
-			)
-	except KeyError:
-		return None
-
 def rolling_hash_search(
 		filepath,
 		part_num,
