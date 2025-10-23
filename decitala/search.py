@@ -249,7 +249,6 @@ def frame_lookup(frame, ql_array, curr_fragment_id, table, windows):
 	try:
 		searched = table.data[tuple(ql_array)]
 		if searched is not None:
-			offset_1 = frame[0][0]
 			offset_2 = frame[-1][0]
 			return Extraction(
 				fragment=searched["fragment"],
