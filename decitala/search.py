@@ -522,6 +522,9 @@ def rolling_search_on_array(
 # Tree search method.
 class _SearchConfig():
 	"""Helper class for managing relationship between search ql_arrays and search trees."""
+
+	def __repr__(self):
+		return "<_SearchConfig: {}>".format(self.modifications)
 	def __init__(self, ql_array, ratio_tree=None, difference_tree=None, modifications=[]):
 		self.ql_array = ql_array
 
@@ -540,9 +543,6 @@ class _SearchConfig():
 			raise SearchException("You did not provide a ratio FragmentTree.")
 		if (len(set(self.modifications).intersection({"d", "rd"})) != 0) and self.difference_tree is None:
 			raise SearchException("You did not provide a difference FragmentTree.")
-
-	def __repr__(self):
-		return "<_SearchConfig: {}>".format(self.modifications)
 
 	def __getitem__(self, modification):
 		if modification not in self.modifications:
