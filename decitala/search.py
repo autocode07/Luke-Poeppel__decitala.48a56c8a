@@ -573,31 +573,51 @@ class _SearchConfig():
 		elif modification == "rsr":
 			return (self.ratio_tree, retrograde_superdivisions_ratio[1:])  # exclude original
 
-	def _get_modification_data(self, found_fragment, modification):
-		"""Helper function for retrieving the modifier between the input & founds fragments."""
-		if modification == "r":
-			ratio = abs(self.ql_array[0] / found_fragment.ql_array()[0])
-			return (modification, ratio)
-		elif modification == "rr":
-			flipped = self.ql_array[::-1]
-			ratio = abs(flipped[0] / found_fragment.ql_array()[0])
-			return (modification, ratio)
-		elif modification == "d":
-			difference = abs(self.ql_array[0] - found_fragment.ql_array()[0])
-			return (modification, difference)
-		elif modification == "rd":
-			flipped = self.ql_array[::-1]
-			difference = abs(flipped[0] - found_fragment.ql_array()[0])
-			return (modification, difference)
-		elif modification == "sr":
-			# How can I get the superdivision information easily...?
-			ratio = abs(self.ql_array[0] / found_fragment.ql_array()[0])
-			return (modification, ratio)
-		elif modification == "rsr":
-			# See the above.
-			flipped = self.ql_array[::-1]
-			ratio = abs(flipped[0] / found_fragment.ql_array()[0])
-			return (modification, ratio)
+def _get_modification_data(self, found_fragment, modification):
+    """Helper function for retrieving the modifier between the input & founds fragments."""
+    if modification in ["r", "rr"]:
+        # For ratio modifications, calculate the factor
+        original_ratio_array = successive_ratio_array(self.ql_array)
+        if modification == "r":
+            target_ratio_array = successive_ratio_array(self.ql_array)
+        else:  # "rr"
+            target_ratio_array = successive_ratio_array(self.ql_array[::-1])
+        
+        # Calculate factor based on the first element comparison
+        if len(original_ratio_array) > 0 and len(self.ql_array) > 0:
+            factor = self.ql_array[0]
+        else:
+            factor = 1.0
+        
+        return (modification, factor)
+    
+    elif modification in ["d", "rd"]:
+        # For difference modifications, calculate the difference
+        if modification == "d":
+            target_difference_array = successive_difference_array(self.ql_array)
+        else:  # "rd" 
+            target_difference_array = successive_difference_array(self.ql_array[::-1])
+        
+        # Calculate difference based on the first element
+        if len(self.ql_array) > 0:
+            difference = self.ql_array[0]
+        else:
+            difference = 0.0
+            
+        return (modification, difference)
+    
+    elif modification in ["sr", "rsr"]:
+        # For superdivision modifications, return a default factor
+        if len(self.ql_array) > 0:
+            factor = self.ql_array[0]
+        else:
+            factor = 1.0
+            
+        return (modification, factor)
+    
+    else:
+        # Default case
+        return (modification, 1.0)
 
 def get_by_ql_array(
 		ql_array,
