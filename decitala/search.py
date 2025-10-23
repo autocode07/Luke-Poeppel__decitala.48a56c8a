@@ -63,9 +63,6 @@ class Extraction:
 
 	contiguous_summation: bool = False
 
-	def __repr__(self):
-		return f"<search.Extraction {self.id_}>"
-
 	def show(self):
 		raise NotImplementedError
 
